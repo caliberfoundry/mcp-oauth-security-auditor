@@ -41,7 +41,7 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             "$archive"
 
-          tar xz "$archive" mcp-publisher
+          tar -xzf "$archive" mcp-publisher
 
       - name: Login to MCP Registry via GitHub OIDC
         run: ./mcp-publisher login github-oidc
