@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "targetUrl": { "type": "string" },
+      "auditedAt": { "type": "string" },
+      "score": { "type": "integer" },
+      "grade": { "type": "string" },
+      "authMode": { "type": "string" },
+      "oauth21": { "type": "object" },
+      "transport": { "type": "object" },
+      "toolsAudit": { "type": "object" },
+      "findings": { "type": "array" },
+      "recommendedFixes": { "type": "array" },
+      "error": { "type": ["string", "null"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Compliance & Security Overview",
+      "transformation": {
+        "fields": [
+          "targetUrl",
+          "score",
+          "grade",
+          "authMode",
+          "oauth21.rfc9728Found",
+          "oauth21.pkceS256Supported",
+          "transport.acceptsStreamableHttp",
+          "toolsAudit.toolCount",
+          "toolsAudit.estimatedSchemaTokens",
+          "toolsAudit.poisoningFindingCount",
+          "auditedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "targetUrl": { "label": "MCP Endpoint", "format": "text" },
+          "score": { "label": "Score (0-100)", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "authMode": { "label": "Auth Mode", "format": "text" },
+          "oauth21.rfc9728Found": { "label": "RFC 9728", "format": "boolean" },
+          "oauth21.pkceS256Supported": { "label": "PKCE S256", "format": "boolean" },
+          "transport.acceptsStreamableHttp": { "label": "Streamable HTTP", "format": "boolean" },
+          "toolsAudit.toolCount": { "label": "Tools", "format": "number" },
+          "toolsAudit.estimatedSchemaTokens": { "label": "Schema Tokens", "format": "number" },
+          "toolsAudit.poisoningFindingCount": { "label": "Poisoning Risks", "format": "number" },
+          "auditedAt": { "label": "Audited At", "format": "date" }
+        }
+      }
+    }
+  }
+}

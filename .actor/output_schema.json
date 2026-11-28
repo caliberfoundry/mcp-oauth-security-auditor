@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCP Endpoint & OAuth 2.1 Audit Results",
+  "properties": {
+    "audits": {
+      "type": "string",
+      "title": "Audit Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

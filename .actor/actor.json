@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-oauth-security-auditor",
+  "title": "MCP Endpoint & OAuth 2.1 Security Auditor",
+  "description": "Audits remote MCP servers (Streamable HTTP) for OAuth 2.1 RFC 9728/8414/7591 + PKCE S256 compliance, CORS/Origin DNS-rebinding posture, schema token footprint, and tool-poisoning risks. Supports both batch runs and Apify Standby Server Actor (/mcp).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

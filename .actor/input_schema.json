@@ -1,0 +1,49 @@
+{
+  "title": "MCP Endpoint & OAuth 2.1 Security Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targetUrls": {
+      "title": "Target Remote MCP Endpoint URLs",
+      "type": "array",
+      "description": "One or more public HTTPS remote MCP server endpoint URLs to audit (for example https://mcp.example.com/mcp).",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 100,
+      "prefill": [
+        "https://mcp.apify.com"
+      ]
+    },
+    "bearerToken": {
+      "title": "Optional OAuth Bearer Token",
+      "type": "string",
+      "description": "Optional Bearer token used only to inspect authenticated tools/list schemas and run tool-poisoning & token-bloat audits on protected endpoints. Never stored or logged.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "probeTools": {
+      "title": "Probe MCP JSON-RPC initialize & tools/list",
+      "type": "boolean",
+      "description": "When enabled, attempts a Streamable HTTP JSON-RPC initialize + tools/list handshake (when unauthenticated or bearerToken is supplied) to calculate schema token footprint and scan tool descriptions for prompt-injection / tool-poisoning patterns.",
+      "default": true
+    },
+    "auditOrigin": {
+      "title": "Untrusted Origin Header for CORS / DNS-Rebinding Probe",
+      "type": "string",
+      "description": "Synthetic untrusted Origin sent during transport security checks to detect overly permissive Access-Control-Allow-Origin responses.",
+      "editor": "textfield",
+      "default": "https://untrusted-origin-check.example"
+    },
+    "timeoutMs": {
+      "title": "HTTP Probe Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout in milliseconds for metadata and MCP transport probes.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 30000
+    }
+  },
+  "required": [
+    "targetUrls"
+  ]
+}

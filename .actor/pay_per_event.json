@@ -1,0 +1,14 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "minimalMaxTotalChargeUsd": 0.03,
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "mcp-endpoint-audited": {
+        "eventTitle": "Remote MCP Endpoint Security & OAuth 2.1 Audit",
+        "eventDescription": "Charged once per successfully audited remote MCP endpoint URL (or per tool-manifest security scan via Standby MCP).",
+        "eventPriceUsd": 0.03,
+        "isPrimary": true
+      }
+    }
+  }
+}

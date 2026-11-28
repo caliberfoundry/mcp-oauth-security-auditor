@@ -1,0 +1,29 @@
+{
+  "name": "@caliberfoundry/apify-mcp-oauth-auditor",
+  "version": "1.0.0",
+  "description": "Apify Store Server Actor & Batch Actor: audits remote MCP servers for Streamable HTTP compliance, OAuth 2.1 (RFC 9728 / RFC 8414 / PKCE S256), CORS/DNS-rebinding posture, schema token bloat, and tool-poisoning risks.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js",
+    "dev": "tsx src/main.ts",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "author": "Caliber Foundry <engineering@caliberfoundry.com>",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "apify": "^3.8.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
