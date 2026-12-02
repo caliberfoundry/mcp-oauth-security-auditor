@@ -242,6 +242,9 @@ test('Batch Actor mode pushes audit report to Apify Dataset in local test storag
     const { items } = await dataset.getData();
     assert.equal(items.length, 1);
     assert.equal(items[0].authMode, 'unreachable');
+
+    const kvsSummary = await Actor.getValue('SUMMARY');
+    assert.deepEqual(kvsSummary, { audited: 1, stoppedByBudget: false });
   } finally {
     await Actor.exit({ exit: false });
     delete process.env.CRAWLEE_STORAGE_DIR;

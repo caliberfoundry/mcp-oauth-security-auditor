@@ -135,7 +135,15 @@ export async function startStandbyMcpServer(options?: {
  * Runs standard Apify batch execution: validates input, charges per audited URL, and pushes Dataset items.
  */
 export async function runBatchAudit(rawInput: unknown, allowPrivateHosts = false): Promise<{ audited: number; stoppedByBudget: boolean }> {
-  const parsed = ActorInputSchema.parse(rawInput);
+  const inputObj = rawInput && typeof rawInput === 'object' ? (rawInput as Record<string, unknown>) : {};
+  const normalizedInput = {
+    ...inputObj,
+    targetUrls:
+      Array.isArray(inputObj.targetUrls) && inputObj.targetUrls.length > 0
+        ? inputObj.targetUrls
+        : ['https://mcp.apify.com'],
+  };
+  const parsed = ActorInputSchema.parse(normalizedInput);
   let audited = 0;
   let stoppedByBudget = false;
 
@@ -176,6 +184,7 @@ export async function runBatchAudit(rawInput: unknown, allowPrivateHosts = false
     }
   }
 
+  await Actor.setValue('SUMMARY', { audited, stoppedByBudget });
   return { audited, stoppedByBudget };
 }
 

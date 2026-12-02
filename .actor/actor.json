@@ -7,11 +7,13 @@
   "buildTag": "latest",
   "usesStandbyMode": true,
   "webServerMcpPath": "/mcp",
+  "webServerSchema": "./web_server_schema.json",
   "defaultMemoryMbytes": 512,
   "dockerfile": "../Dockerfile",
   "input": "./input_schema.json",
   "output": "./output_schema.json",
   "storages": {
-    "dataset": "./dataset_schema.json"
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
   }
 }

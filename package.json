@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Apify Store Server Actor & Batch Actor: audits remote MCP servers for Streamable HTTP compliance, OAuth 2.1 (RFC 9728 / RFC 8414 / PKCE S256), CORS/DNS-rebinding posture, schema token bloat, and tool-poisoning risks.",
   "type": "module",
-  "main": "dist/main.js",
+  "main": "dist/src/main.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "start": "node dist/main.js",
+    "start": "node dist/src/main.js",
     "dev": "tsx src/main.ts",
     "test": "npm run build && node --test dist/test/*.test.js"
   },

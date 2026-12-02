@@ -10,6 +10,9 @@
       "editor": "stringList",
       "minItems": 1,
       "maxItems": 100,
+      "default": [
+        "https://mcp.apify.com"
+      ],
       "prefill": [
         "https://mcp.apify.com"
       ]
