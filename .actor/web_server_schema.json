@@ -40,7 +40,7 @@
                 "type": "object",
                 "properties": {
                   "jsonrpc": { "type": "string" },
-                  "id": { "type": ["string", "number"] },
+                  "id": { "oneOf": [{ "type": "string" }, { "type": "integer" }] },
                   "method": { "type": "string" },
                   "params": { "type": "object" }
                 }
