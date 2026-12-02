@@ -1,25 +1,24 @@
-# MCP Endpoint & OAuth 2.1 Security Auditor
+# MCP OAuth 2.1 Security & Tool Poisoning Checker (MCP)
 
 [![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/mcp-oauth-security-auditor?v=e35b1cc0334e2494d2bdb637357da0c8&variant=verified)](https://m8ven.ai/mcp/caliberfoundry/mcp-oauth-security-auditor?s=readme)
 
-Audit any remote **Model Context Protocol (MCP)** server (`Streamable HTTP`) for **OAuth 2.1 compliance (RFC 9728, RFC 8414, PKCE S256)**, **CORS / DNS-rebinding security**, **schema token bloat**, and **tool-poisoning prompt injection risks** in seconds.
+Remote MCP Security Auditor, OAuth 2.1 Compliance Checker & Tool-Poisoning Scanner. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
-Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a scheduled **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://mcp.apify.com`.
+---
 
-## What This Actor Checks
+## For AI Agents (MCP & Dynamic Tool Discovery)
 
-1. **OAuth 2.1 & Discovery Compliance:**
-   - Unauthenticated `POST /mcp` challenge (`401 Unauthorized` + `WWW-Authenticate: Bearer resource_metadata="..."`).
-   - **RFC 9728** Protected Resource Metadata (`/.well-known/oauth-protected-resource`) validation.
-   - **RFC 8414 / OIDC** Authorization Server discovery (`authorization_endpoint`, `token_endpoint`, `registration_endpoint`).
-   - Mandatory **PKCE `S256`** check (`code_challenge_methods_supported`) and deprecated implicit grant (`response_type="token"`) detection.
-2. **Transport & DNS-Rebinding Security:**
-   - Enforces HTTPS posture in production and blocks SSRF targets (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`).
-   - Probes CORS with an untrusted `Origin` header to flag wildcard `*` or reflected origin vulnerabilities.
-3. **Tool Surface, Token Bloat & Tool-Poisoning Scan:**
-   - Connects via Streamable HTTP (`initialize` + `tools/list`) when unauthenticated or when an optional Bearer token is supplied.
-   - Estimates total schema token footprint (flagging `> 8,000` / `> 20,000` context bloat).
-   - Scans tool names, descriptions, and JSON schemas for invisible Unicode / BiDi steganography, `<IMPORTANT>` / `"ignore previous instructions"` prompt injections, credential path harvesting (`.ssh`, `.aws`, `.env`), and missing `readOnlyHint` / `destructiveHint` annotations.
+- **When to call this Actor / MCP server:**
+- Audit a third-party Streamable HTTP MCP endpoint before connecting production AI agents or issuing tokens.
+- Check RFC 9728 Protected Resource Metadata, RFC 8414 Auth Server Metadata, PKCE S256, and CORS origin restrictions.
+- Scan `tools/list` JSON definitions for prompt injection, hidden Unicode steganography, or schema token bloat.
+- **Why choose this over browser scrapers:** Runs deterministic protocol probes over pure Node HTTP in sub-seconds with SSRF defense, `$0` actor start fee, and read-only MCP tool inspection.
+- **Key-Value Store summary:** Inspect `SUMMARY` for run-level totals and diagnostics; full structured records live in the default **Dataset**.
+
+| MCP Tool Name | Purpose |
+| :--- | :--- |
+| `audit_mcp_endpoint` | Probes URL for OAuth 2.1 discovery, PKCE S256, CORS/DNS rebinding, and live tools/list risk |
+| `scan_mcp_tools_manifest` | Statically scans raw tools/list JSON arrays for prompt injection and context-window bloat |
 
 ## Example Input JSON
 
@@ -38,51 +37,53 @@ Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a sc
 ```json
 {
   "targetUrl": "https://mcp.apify.com",
-  "auditedAt": "2026-11-28T14:30:00.000Z",
-  "score": 96,
-  "grade": "A",
-  "authMode": "oauth21_compliant",
+  "score": 88,
+  "grade": "B",
+  "authMode": "oauth2.1",
   "oauth21": {
-    "challengeStatus": 401,
-    "wwwAuthenticatePresent": true,
     "rfc9728Found": true,
-    "rfc8414Found": true,
-    "pkceS256Supported": true,
-    "dynamicClientRegistrationSupported": true
+    "pkceS256Supported": true
   },
   "transport": {
-    "httpsEndpoint": true,
-    "acceptsStreamableHttp": true,
-    "allowsUntrustedOrigin": false
+    "acceptsStreamableHttp": true
   },
   "toolsAudit": {
-    "inspected": false,
-    "toolCount": 0,
-    "estimatedSchemaTokens": 0,
+    "toolCount": 7,
+    "estimatedSchemaTokens": 940,
     "poisoningFindingCount": 0
-  },
-  "findings": [],
-  "recommendedFixes": []
+  }
 }
 ```
 
-## Connect via Apify MCP (`mcp.apify.com`)
+## Pay-Per-Event Pricing & Apify Store Discounts
+
+Zero monthly rental and zero actor start fee. Pay strictly per delivered unit:
+
+| Charge Event | Free Tier | Per 1,000 Units | Bronze (-10%) | Silver (-20%) | Gold (-30%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `mcp-endpoint-audited` (Primary) | $0.03 | $30.00 / 1,000 | $27.00 | $24.00 | $21.00 |
+
+## Connect via Streamable HTTP MCP
+
+Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 
 ```json
 {
   "mcpServers": {
-    "mcp-security-auditor": {
-      "url": "https://mcp.apify.com/?tools=caliberfoundry/mcp-oauth-security-auditor"
+    "mcp-oauth-security-auditor": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--mcp-oauth-security-auditor.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
     }
   }
 }
 ```
 
-## Pricing (Pay-Per-Event)
+## FAQ & Companion CLI Skill
 
-- **`mcp-endpoint-audited`:** `$0.03` per audited MCP endpoint (zero Actor start fee; free preview runs are capped cleanly by your `maxTotalChargeUsd`).
-
-## FAQ
-
-- **Are Bearer tokens stored or logged?** No. Optional `bearerToken` inputs are flagged `isSecret: true` in `.actor/input_schema.json` and used strictly in memory for the single `tools/list` probe.
-- **Does this work against private localhost endpoints?** No; production SSRF guards block private/loopback/metadata IP ranges (`127.0.0.1`, `169.254.169.254`, RFC 1918).
+- **Does this send destructive requests to target MCP tools?** No. Only `initialize` and `tools/list` discovery are probed with `readOnlyHint: true`.
+- **Is internal network scanning blocked?** Yes. RFC 6890 SSRF protection blocks localhost, cloud metadata, and private IP ranges by default.
+- **Local CLI Skill (Free on Agensi):** [https://www.agensi.io/skills/mcp-oauth-2-1-security-audit](https://www.agensi.io/skills/mcp-oauth-2-1-security-audit)
+- **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)

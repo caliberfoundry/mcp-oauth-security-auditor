@@ -22,7 +22,7 @@ export function createAuditorMcpServer(options: AuditorMcpFactoryOptions = {}): 
     {
       title: 'Audit Remote MCP Server Security & OAuth 2.1 Compliance',
       description:
-        'Probes a remote MCP Streamable HTTP endpoint for RFC 9728 / RFC 8414 OAuth 2.1 compliance, PKCE S256 support, CORS/DNS-rebinding posture, schema token footprint, and tool-poisoning risks.',
+        'Use when auditing a remote MCP server URL. Probes Streamable HTTP endpoints for RFC 9728/8414 OAuth 2.1 metadata, PKCE S256, CORS/DNS-rebinding posture, tools/list schema token count, and prompt-injection risks in one read-only HTTP check.',
       inputSchema: {
         targetUrl: z.string().url().describe('Public HTTPS URL of the remote MCP endpoint (e.g. https://mcp.example.com/mcp).'),
         probeTools: z.boolean().optional().default(true).describe('Attempt Streamable HTTP tools/list inspection when accessible.'),
@@ -62,7 +62,7 @@ export function createAuditorMcpServer(options: AuditorMcpFactoryOptions = {}): 
     {
       title: 'Scan MCP Tool Definitions for Poisoning & Token Bloat',
       description:
-        'Statically scans an array of MCP tool definitions (from tools/list) for hidden prompt injection, invisible Unicode steganography, credential exfiltration cues, and context-window bloat.',
+        'Use when checking untrusted MCP tool manifests offline. Scans an array of tools/list JSON schemas for hidden prompt injection, invisible Unicode characters, credential exfiltration cues, and excessive token footprint.',
       inputSchema: {
         tools: z
           .array(

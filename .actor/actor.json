@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "mcp-oauth-security-auditor",
-  "title": "MCP Endpoint & OAuth 2.1 Security Auditor",
-  "description": "Audits remote MCP servers (Streamable HTTP) for OAuth 2.1 RFC 9728/8414/7591 + PKCE S256 compliance, CORS/Origin DNS-rebinding posture, schema token footprint, and tool-poisoning risks. Supports both batch runs and Apify Standby Server Actor (/mcp).",
+  "title": "MCP OAuth 2.1 Security & Tool Poisoning Checker (MCP)",
+  "description": "Audit remote MCP servers (Streamable HTTP) for OAuth 2.1 RFC 9728/8414/7591 + PKCE S256 compliance, CORS DNS-rebinding posture, schema token bloat, and tool-poisoning risks. Zero headless browser, $0 start fee, Standby /mcp.",
   "version": "1.0",
   "buildTag": "latest",
   "usesStandbyMode": true,
