@@ -88,3 +88,25 @@ Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 - **Is internal network scanning blocked?** Yes. RFC 6890 SSRF protection blocks localhost, cloud metadata, and private IP ranges by default.
 - **Local CLI Skill (Free on Agensi):** [https://www.agensi.io/skills/mcp-oauth-2-1-security-audit](https://www.agensi.io/skills/mcp-oauth-2-1-security-audit)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
+
+## Self-Hosted & Local stdio Mode (Glama / Claude Desktop / Cursor)
+
+Running without Apify runtime environment variables automatically starts standard MCP `stdio` transport:
+
+```json
+{
+  "mcpServers": {
+    "mcp-oauth-security-auditor": {
+      "command": "node",
+      "args": ["dist/src/main.js", "--stdio"]
+    }
+  }
+}
+```
+
+Or run via Docker directly over `stdio` or standalone HTTP (`--http`, `PORT=8080`):
+
+```bash
+docker build -t caliberfoundry/mcp-oauth-security-auditor .
+docker run -i --rm caliberfoundry/mcp-oauth-security-auditor
+```
