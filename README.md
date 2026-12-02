@@ -1,5 +1,7 @@
 # MCP Endpoint & OAuth 2.1 Security Auditor
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/mcp-oauth-security-auditor?v=e35b1cc0334e2494d2bdb637357da0c8&variant=verified)](https://m8ven.ai/mcp/caliberfoundry/mcp-oauth-security-auditor?s=readme)
+
 Audit any remote **Model Context Protocol (MCP)** server (`Streamable HTTP`) for **OAuth 2.1 compliance (RFC 9728, RFC 8414, PKCE S256)**, **CORS / DNS-rebinding security**, **schema token bloat**, and **tool-poisoning prompt injection risks** in seconds.
 
 Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a scheduled **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://mcp.apify.com`.
