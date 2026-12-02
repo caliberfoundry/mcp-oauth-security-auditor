@@ -1,6 +1,7 @@
 # MCP OAuth 2.1 Security & Tool Poisoning Checker (MCP)
 
 [![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/mcp-oauth-security-auditor?v=e35b1cc0334e2494d2bdb637357da0c8&variant=verified)](https://m8ven.ai/mcp/caliberfoundry/mcp-oauth-security-auditor?s=readme)
+[![caliberfoundry/mcp-oauth-security-auditor MCP server](https://glama.ai/mcp/servers/caliberfoundry/mcp-oauth-security-auditor/badges/score.svg)](https://glama.ai/mcp/servers/caliberfoundry/mcp-oauth-security-auditor)
 
 Remote MCP Security Auditor, OAuth 2.1 Compliance Checker & Tool-Poisoning Scanner. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 

@@ -184,7 +184,7 @@ test('Standby Server Actor (/mcp) handles readiness probe, X-Actor-Request-ID bi
 
     // 2. MCP Client calls scan_mcp_tools_manifest with X-Actor-Request-ID header
     const transport = new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${standby.port}/mcp`), {
-      requestInit: { headers: { 'x-apify-request-id': 'apify-req-99' } },
+      requestInit: { headers: { 'x-actor-request-id': 'apify-req-99' } },
     });
     const client = new Client({ name: 'standby-test-client', version: '1.0.0' });
     await client.connect(transport);
